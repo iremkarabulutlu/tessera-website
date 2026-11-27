@@ -45,10 +45,27 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
   /* ---------------- Header: transparent -> solid ---------------- */
   const header = $("[data-header]");
   const hero = $(".hero");
+  const photo = $(".about-media");
+  const headerItems = header ? $$(".main-nav a, .lang-switch, .nav-toggle", header) : [];
   function updateHeader() {
     if (!header || !hero) return;
     const limit = hero.offsetHeight - header.offsetHeight - 1;
     header.classList.toggle("is-scrolled", window.scrollY > limit);
+    // Über dem Über-uns-Foto: Header transparent, Logo liegt auf dem Bild
+    let over = false;
+    if (photo) {
+      const r = photo.getBoundingClientRect();
+      const h = header.offsetHeight;
+      over = r.top <= 0 && r.bottom >= h;
+      if (over) {
+        headerItems.forEach((el) => {
+          const b = el.getBoundingClientRect();
+          const cx = b.left + b.width / 2;
+          el.classList.toggle("on-light", cx < r.left || cx > r.right);
+        });
+      }
+    }
+    header.classList.toggle("is-over-photo", over);
   }
   if (hero) {
     window.addEventListener("scroll", updateHeader, { passive: true });

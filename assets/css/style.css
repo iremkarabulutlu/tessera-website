@@ -217,13 +217,19 @@ p { margin: 0; }
 .site-header.is-scrolled,
 .site-header.is-solid,
 .site-header.is-open {
-  background: #fff;
-  color: var(--c-navy);
-  border-bottom-color: var(--c-border);
+  background: var(--c-navy);
+  color: #fff;
+  border-bottom-color: transparent;
 }
 .site-header.is-scrolled .header-logo,
 .site-header.is-solid .header-logo,
 .site-header.is-open .header-logo { opacity: 1; visibility: visible; }
+/* Logo im Header immer hell (Navy-Leiste bzw. über dem Foto) */
+.site-header .header-logo .logo-dark { display: none; }
+.site-header .header-logo .logo-light { display: block; }
+/* Über dem Über-uns-Foto: Header ohne Farbe, Logo liegt auf dem Bild */
+.site-header.is-scrolled.is-over-photo:not(.is-open) { background: transparent; }
+.site-header.is-over-photo:not(.is-open) .on-light { color: var(--c-navy); }
 
 .nav-toggle {
   display: none;
@@ -327,10 +333,12 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
   grid-template-columns: 1fr 1fr;
   min-height: min(100vh, 900px);
 }
-.about-text { display: flex; align-items: center; justify-content: flex-end; padding: var(--section-y) var(--pad); }
-.about-text-inner { width: 100%; max-width: 520px; margin-right: clamp(0px, 4vw, 80px); }
+/* Foto links, Text rechts */
+.about-media { order: -1; }
+.about-text { display: flex; align-items: center; justify-content: flex-start; padding: calc(var(--section-y) + var(--header-h)) var(--pad) var(--section-y); }
+.about-text-inner { width: 100%; max-width: 520px; margin-left: clamp(0px, 4vw, 80px); }
 .about .section-title { font-size: var(--fs-h2); margin-bottom: 24px; }
-.about-media { background: var(--c-placeholder); position: relative; min-height: 360px; }
+.about-media { background: var(--c-navy); position: relative; min-height: 360px; }
 .about-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) {
   .about { grid-template-columns: 1fr; min-height: 0; }
@@ -341,7 +349,7 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
 
 /* ---------- Menü / Buch ---------- */
 .menu-section { background: var(--c-surface); padding: var(--section-y) 0 calc(var(--section-y) - 24px); }
-.menu-section .section-title { margin-bottom: 48px; }
+.menu-section .overline { margin: 0 0 40px; line-height: 1.4; }
 .book-wrap {
   position: relative;
   max-width: 1328px;

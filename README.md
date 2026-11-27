@@ -56,7 +56,7 @@ Dosya adını aynı tutarak üzerine yazman yeterli:
 | Dosya | Nerede | Öneri |
 |---|---|---|
 | `hero.jpg` + `hero.webp` | Açılış fotoğrafı | yatay, en az 1920 px genişlik, her biri ≤ 400 KB. İkisini de değiştir. |
-| `interior.jpg` | "Über uns" sağdaki görsel (şu an düz mavi-gri yer tutucu) | dikey, ~1200×1400 px, JPG |
+| `about.jpg` | "Über uns" sağdaki görsel (şu an düz mavi-gri yer tutucu) | dikey, ~1200×1400 px, JPG |
 | `og-image.jpg` | WhatsApp/Facebook paylaşım önizlemesi | 1200×676 px |
 | `logo.svg` / `logo-white.svg` / `logo-navy.svg` | Header, hero, 404 | SVG |
 | `../favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Tarayıcı sekmesi ikonu ("é") | kökte |
@@ -87,7 +87,7 @@ Hukuki:
 Teknik:
 - [ ] `FORMSPREE_ID` (`assets/js/main.js`).
 - [ ] Elfsight embed kodu (iki dil sayfası).
-- [ ] Gerçek iç mekân fotoğrafı: `assets/img/interior.jpg`.
+- [ ] Gerçek iç mekân fotoğrafı: `assets/img/about.jpg`.
 - [ ] Yol tarifi ("Weg"): şu an "Mit dem Aufzug in die 6. Etage …" yer tutucusu. Her iki `index.html` içinde `TODO: Wegbeschreibung` yorumu.
 
 Menü (müşteriyle teyit edilecek, HTML'de `<!-- TODO -->` yorumlu):

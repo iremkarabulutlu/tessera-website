@@ -29,7 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Téssera","url":"https://tesseraberlin.com/","image":"https://tesseraberlin.com/assets/img/og-image.jpg","telephone":"+49 30 23360245","email":"tavern@tesseraberlin.com","servesCuisine":"Greek","address":{"@type":"PostalAddress","streetAddress":"Tauentzienstraße 21–24 (KaDeWe, 6. Etage)","postalCode":"10789","addressLocality":"Berlin","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":52.5015941,"longitude":13.3410034},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"17:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"24:00"}],"sameAs":["https://www.instagram.com/tessera.taverna/"],"acceptsReservations":"True"}
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261127b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261127c">
 </head>
 <body class="has-hero" data-lang="de">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -89,15 +89,17 @@
       </div>
     </div>
     <div class="about-media">
-      <!-- BILD ERSETZEN: assets/img/interior.jpg durch ein echtes Foto ersetzen (gleicher Dateiname, ca. 1200×1400 px, JPG). -->
-      <img src="assets/img/interior.jpg" alt="Innenraum der Téssera Taverne im KaDeWe" width="1200" height="1400" loading="lazy" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="assets/img/about.webp">
+        <img src="assets/img/about.jpg" alt="Gegrillter Fisch mit Tomaten auf einem blau-weißen Téssera-Teller" width="940" height="1410" loading="lazy" decoding="async">
+      </picture>
     </div>
   </section>
 
   <!-- 4 · MENÜ -->
   <section class="menu-section" id="menu" aria-labelledby="menu-title">
     <div class="container">
-      <h2 class="section-title" id="menu-title">Menü</h2>
+      <h2 class="overline" id="menu-title">Menü</h2>
       <div class="book-wrap" data-book data-ind="Seite {a}–{b} von {n}" data-ind1="Seite {a} von {n}">
         <button class="book-arrow book-arrow--prev" type="button" data-book-prev aria-label="Vorherige Seite"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="book-stage" data-book-stage role="region" aria-roledescription="Buch" aria-label="Speisekarte als Buch, mit den Pfeiltasten blättern" tabindex="0">
@@ -309,6 +311,6 @@
 </dialog>
 
 <script src="assets/js/page-flip.browser.js" defer></script>
-<script src="assets/js/main.js?v=20261127b" defer></script>
+<script src="assets/js/main.js?v=20261127c" defer></script>
 </body>
 </html>
