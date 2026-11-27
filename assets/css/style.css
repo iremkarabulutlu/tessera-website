@@ -344,7 +344,7 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
 .menu-section .section-title { margin-bottom: 48px; }
 .book-wrap {
   position: relative;
-  max-width: 1200px;
+  max-width: 1328px;
   margin-inline: auto;
   padding-inline: 64px;
 }
@@ -352,8 +352,8 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
   position: relative;
   outline-offset: 8px;
   margin-inline: auto;
-  /* Buch passt in die Fensterhöhe (Seitenverhältnis Doppelseite 1200 × 857 = 1.4) */
-  max-width: max(680px, calc((100vh - var(--header-h) - 120px) * 1.4));
+  /* Doppelseite wie im Figma-Entwurf: volle Breite bis 1200 px (2 × 600 × 888) */
+  max-width: 1200px;
 }
 .book { margin-inline: auto; }
 .book-arrow {
@@ -428,7 +428,7 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
 
 /* Desktop: Seite skaliert proportional (Buchseite 600 × 857); Schrift in cqw = % der Seitenbreite. */
 .book[data-mode="flip"] .mp-inner,
-.book[data-mode="spread"] .mp-inner { font-size: max(2.8cqw, 11.5px); }
+.book[data-mode="spread"] .mp-inner { font-size: max(2.35cqw, 11px); }
 
 /* Flip-Modus (StPageFlip) */
 .book[data-mode="flip"] { box-shadow: 0 30px 60px -30px rgba(31, 46, 67, .35); }
@@ -438,10 +438,10 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
 .book[data-mode="spread"] {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  max-width: 1120px;
+  max-width: 1200px;
   box-shadow: 0 30px 60px -30px rgba(31, 46, 67, .35);
 }
-.book[data-mode="spread"] .menu-page { aspect-ratio: 600 / 857; display: none; }
+.book[data-mode="spread"] .menu-page { aspect-ratio: 600 / 888; display: none; }
 .book[data-mode="spread"] .menu-page.is-visible { display: block; }
 .book[data-mode="spread"] .menu-page.is-visible + .menu-page.is-visible { border-left: 1px solid var(--c-border); }
 

@@ -146,12 +146,12 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
         try {
           pageFlip = new window.St.PageFlip(bookEl, {
             width: 600,
-            height: 857,
+            height: 888,
             size: "stretch",
             minWidth: 340,
             maxWidth: 600,
-            minHeight: 514,
-            maxHeight: 857,
+            minHeight: 503,
+            maxHeight: 888,
             showCover: false,
             usePortrait: false,
             autoSize: true,
