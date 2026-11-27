@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tesseraberlin.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tesseraberlin.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tesseraberlin.com/en/"/>
+  </url>
+  <url>
+    <loc>https://tesseraberlin.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tesseraberlin.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tesseraberlin.com/en/"/>
+  </url>
+  <url><loc>https://tesseraberlin.com/impressum.html</loc></url>
+  <url><loc>https://tesseraberlin.com/en/imprint.html</loc></url>
+  <url><loc>https://tesseraberlin.com/datenschutz.html</loc></url>
+  <url><loc>https://tesseraberlin.com/en/privacy.html</loc></url>
+</urlset>
