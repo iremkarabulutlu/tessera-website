@@ -60,8 +60,10 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       if (over) {
         headerItems.forEach((el) => {
           const b = el.getBoundingClientRect();
-          const cx = b.left + b.width / 2;
-          el.classList.toggle("on-light", cx < r.left || cx > r.right);
+          const split = b.left < r.right && b.right > r.right;
+          el.classList.toggle("is-split", split);
+          if (split) el.style.setProperty("--split", (r.right - b.left) + "px");
+          el.classList.toggle("on-light", !split && (b.left >= r.right || b.right <= r.left));
         });
       }
     }

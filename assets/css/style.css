@@ -230,6 +230,13 @@ p { margin: 0; }
 /* Über dem Über-uns-Foto: Header ohne Farbe, Logo liegt auf dem Bild */
 .site-header.is-scrolled.is-over-photo:not(.is-open) { background: transparent; }
 .site-header.is-over-photo:not(.is-open) .on-light { color: var(--c-navy); }
+/* Link genau auf der Bildkante: links weiß, rechts Navy */
+.site-header.is-over-photo:not(.is-open) .main-nav a.is-split {
+  color: transparent;
+  background: linear-gradient(to right, #fff var(--split), var(--c-navy) var(--split));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 
 .nav-toggle {
   display: none;
