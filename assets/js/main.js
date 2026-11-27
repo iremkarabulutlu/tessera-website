@@ -100,11 +100,8 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
     let bookEl = null;
 
     function desiredMode() {
-      if (window.innerWidth < 900) return "single";
-      // Zu wenig Platz für eine lesbare Doppelseite (Seite < 380 px) -> Einzelseite
-      const headerH = header ? header.offsetHeight : 76;
-      const avail = Math.min(wrap.clientWidth - 128, (window.innerHeight - headerH - 120) * 1.4);
-      if (Math.max(avail, 680) < 760) return "single";
+      // Doppelseite ab 760 px Breite; die Höhe darf scrollen
+      if (window.innerWidth < 760) return "single";
       if (reducedMotion.matches || !window.St || !window.St.PageFlip) return "spread";
       return "flip";
     }

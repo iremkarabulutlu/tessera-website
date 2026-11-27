@@ -428,7 +428,7 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
 
 /* Desktop: Seite skaliert proportional (Buchseite 600 × 857); Schrift in cqw = % der Seitenbreite. */
 .book[data-mode="flip"] .mp-inner,
-.book[data-mode="spread"] .mp-inner { font-size: 2.6cqw; }
+.book[data-mode="spread"] .mp-inner { font-size: max(2.8cqw, 11.5px); }
 
 /* Flip-Modus (StPageFlip) */
 .book[data-mode="flip"] { box-shadow: 0 30px 60px -30px rgba(31, 46, 67, .35); }
