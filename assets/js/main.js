@@ -4,12 +4,13 @@
 
 /* ------------------------------------------------------------------------
    >>> HIER EINTRAGEN / FILL IN HERE <<<
-   Formspree-Formular-ID (z. B. "xyzabcd" aus https://formspree.io/f/xyzabcd).
-   Solange hier "FORMSPREE_ID" steht, zeigt das Formular eine Fehlermeldung
-   mit E-Mail-Link (reservation@tesseraberlin.com) statt zu senden.
+   Web3Forms-Access-Key für reservation@tesseraberlin.com
+   (kostenlos auf https://web3forms.com erstellen, der Key kommt per E-Mail).
+   Solange der Key leer ist, öffnet das Formular das E-Mail-Programm des Gastes
+   mit einer fertig ausgefüllten Reservierungs-E-Mail an reservation@tesseraberlin.com.
    ------------------------------------------------------------------------ */
-const FORMSPREE_ID = "FORMSPREE_ID";
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/" + FORMSPREE_ID;
+const WEB3FORMS_KEY = "";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const RESERVATION_EMAIL = "reservation@tesseraberlin.com";
 const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berlin&output=embed";
 
@@ -26,6 +27,8 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       menuOpen: "Menü öffnen",
       menuClose: "Menü schließen",
       mailSubject: "Reservierungsanfrage",
+      mailOpened: "Ihr E-Mail-Programm wurde mit Ihrer Anfrage geöffnet – bitte dort auf „Senden“ tippen. Falls sich nichts öffnet, schreiben Sie uns an ",
+      labels: { name: "Name", email: "E-Mail", datum: "Datum", uhrzeit: "Uhrzeit", personen: "Personen", telefon: "Telefon", nachricht: "Nachricht" },
     },
     en: {
       sunday: "We are closed on Sundays. Please choose another day.",
@@ -35,6 +38,8 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       menuOpen: "Open menu",
       menuClose: "Close menu",
       mailSubject: "Reservation request",
+      mailOpened: "Your email app has opened with your request – please tap “Send” there. If nothing opened, write to us at ",
+      labels: { name: "Name", email: "Email", datum: "Date", uhrzeit: "Time", personen: "Guests", telefon: "Phone", nachricht: "Message" },
     },
   }[LANG];
 
@@ -120,12 +125,12 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
 
     function desiredMode() {
       // Doppelseite ab 760 px Breite; die Höhe darf scrollen
-      if (window.innerWidth < 760) return "single";
+      if (window.innerWidth < 760) return "list"; // Mobil: normale Liste, kein Blättern
       if (reducedMotion.matches || !window.St || !window.St.PageFlip) return "spread";
       return "flip";
     }
 
-    function step() { return mode === "single" ? 1 : 2; }
+    function step() { return mode === "list" ? total : 2; }
 
     function normalize(i) {
       const s = step();
@@ -144,7 +149,7 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       const a = index + 1;
       const b = Math.min(index + step(), total);
       if (indicator) {
-        indicator.textContent = (step() === 1 ? ind1Tpl : indTpl)
+        indicator.textContent = (mode === "list" ? "" : indTpl)
           .replace("{a}", a).replace("{b}", b).replace("{n}", total);
       }
       prevBtn.disabled = index <= 0;
@@ -154,6 +159,7 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
     function build() {
       const next = desiredMode();
       if (next === mode) return;
+      wrap.dataset.mode = next;
       if (pageFlip) { try { pageFlip.destroy(); } catch (e) { /* ignore */ } pageFlip = null; }
       stage.innerHTML = '<div class="book" data-book-pages>' + template + "</div>";
       bookEl = $("[data-book-pages]", stage);
@@ -202,7 +208,7 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       if (ni === index) return;
       index = ni;
       render();
-      if (mode === "single") {
+      if (mode === "list") {
         const top = wrap.getBoundingClientRect().top;
         if (top < 0) wrap.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "auto" : "smooth" });
       }
@@ -327,13 +333,13 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
     function mailtoLink() {
       const fd = new FormData(form);
       const lines = ["name", "email", "datum", "uhrzeit", "personen", "telefon", "nachricht"]
-        .map((k) => k + ": " + (fd.get(k) || "")).join("\n");
+        .map((k) => I18N.labels[k] + ": " + (fd.get(k) || "")).join("\n");
       return "mailto:" + RESERVATION_EMAIL + "?subject=" + encodeURIComponent(I18N.mailSubject) + "&body=" + encodeURIComponent(lines);
     }
 
-    function showError() {
+    function showError(text) {
       errorBox.innerHTML = "";
-      errorBox.append(document.createTextNode(I18N.error));
+      errorBox.append(document.createTextNode(text || I18N.error));
       const a = document.createElement("a");
       a.href = mailtoLink();
       a.textContent = RESERVATION_EMAIL;
@@ -361,26 +367,31 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       // Honeypot: Bots füllen das versteckte Feld aus -> still "Erfolg" zeigen
       if (form.elements["_gotcha"] && form.elements["_gotcha"].value) { showSuccess(); return; }
 
-      if (!FORMSPREE_ID || FORMSPREE_ID === "FORMSPREE_ID") {
-        console.warn("Formspree ist noch nicht eingerichtet: FORMSPREE_ID in assets/js/main.js eintragen.");
-        showError();
+      if (!WEB3FORMS_KEY) {
+        // Noch kein Formular-Dienst: E-Mail-Programm mit fertiger Anfrage öffnen
+        window.location.href = mailtoLink();
+        showError(I18N.mailOpened);
         return;
       }
 
       const fd = new FormData(form);
-      fd.append("_subject", "Neue Reservierungsanfrage");
-      fd.append("_replyto", fd.get("email") || "");
+      fd.delete("_gotcha");
+      fd.append("access_key", WEB3FORMS_KEY);
+      fd.append("subject", I18N.mailSubject + ": " + (fd.get("datum") || "") + " " + (fd.get("uhrzeit") || "") + ", " + (fd.get("personen") || "") + " P.");
+      fd.append("from_name", "Téssera Website");
+      fd.append("replyto", fd.get("email") || "");
       fd.append("sprache", LANG.toUpperCase());
 
       submitBtn.disabled = true;
       submitBtn.textContent = I18N.sending;
       try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
           method: "POST",
           body: fd,
           headers: { Accept: "application/json" },
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error("HTTP " + res.status);
         showSuccess();
       } catch (err) {
         console.error(err);

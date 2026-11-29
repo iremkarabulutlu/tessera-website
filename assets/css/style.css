@@ -461,6 +461,18 @@ body.modal-open .sticky-cta, body.nav-open .sticky-cta { visibility: hidden; }
 .book[data-mode="spread"] .menu-page.is-visible + .menu-page.is-visible { border-left: 1px solid var(--c-border); }
 
 /* Single-Modus (< 900px): eine Seite, natürliche Höhe */
+/* Mobil (< 760 px): Menü als normale Liste, ohne Blättern – funktioniert auch ohne JavaScript */
+@media (max-width: 759px) {
+  .book-arrow, .book-indicator { display: none !important; }
+  .book-wrap { padding-inline: 0; }
+  .book { max-width: 560px; margin-inline: auto; }
+  .book .menu-page { display: block !important; border: 1px solid var(--c-border); aspect-ratio: auto !important; }
+  .book .menu-page + .menu-page { margin-top: 16px; }
+  .book .mp-inner { padding: 28px 22px 20px; font-size: 15px; height: auto; }
+  .book .mp-foot { display: none; }
+  .book .mp-cols { grid-template-columns: 1fr; }
+  .book .mp-cols .mp-col + .mp-col { margin-top: 1.5em; }
+}
 .book[data-mode="single"] { max-width: 560px; }
 .book[data-mode="single"] .menu-page { display: none; border: 1px solid var(--c-border); }
 .book[data-mode="single"] .menu-page.is-visible { display: block; }

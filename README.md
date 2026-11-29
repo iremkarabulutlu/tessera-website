@@ -30,17 +30,12 @@ CNAME, .nojekyll, robots.txt, sitemap.xml
    - Güncel değerleri GitHub dokümanından kontrol et ("Managing a custom domain for your GitHub Pages site").
 6. Yerelde test: klasörde `python3 -m http.server 8000` → http://localhost:8000
 
-## 2. Formspree ID (rezervasyon formu)
+## 2. Rezervasyon formu (Web3Forms)
 
-1. formspree.io'da hesap aç, yeni form oluştur, alıcı e-posta: `reservation@tesseraberlin.com`.
-2. Formspree bir ID verir (ör. `https://formspree.io/f/abcdwxyz` → ID `abcdwxyz`).
-3. `assets/js/main.js` dosyasının en üstünde:
-   ```js
-   const FORMSPREE_ID = "FORMSPREE_ID";
-   ```
-   satırını `const FORMSPREE_ID = "abcdwxyz";` yap.
-4. ID girilmeden form gönderilmez; kullanıcıya hata mesajı ve `reservation@tesseraberlin.com` mailto bağlantısı gösterilir.
-5. Formspree ayarlarında alan adını (`tesseraberlin.com`) "allowed domains" olarak eklemen önerilir. Spam için `_gotcha` honeypot alanı zaten var.
+1. web3forms.com'a git, "Create Access Key" alanına `reservation@tesseraberlin.com` yaz.
+2. Key bu adrese e-postayla gelir (hesap gerekmez, ücretsiz: ayda 250 gönderim).
+3. `assets/js/main.js` içinde `const WEB3FORMS_KEY = "";` satırına key'i yaz, push et.
+4. Key boşken form, ziyaretçinin e-posta uygulamasını hazır doldurulmuş rezervasyon mailiyle açar.
 
 ## 3. Elfsight (Instagram akışı)
 
@@ -81,11 +76,11 @@ Masaüstünde sayfa yüksekliği sabit; bir sayfaya çok satır eklenirse taşab
 
 Hukuki:
 - [ ] **Impressum**: Amtsgericht (sicil mahkemesi), HRB numarası, USt-IdNr. (KDV numarası). `impressum.html` ve `en/imprint.html` içinde `[TODO]` olarak işaretli.
-- [ ] **Datenschutzerklärung** (gizlilik metni): avukattan veya generator'dan (ör. eRecht24) al, `datenschutz.html` / `en/privacy.html` içindeki yer tutucuyu değiştir. Kapsaması gerekenler: GitHub Pages, Formspree, Elfsight, Google Maps (iki tıklama ile).
+- [ ] **Datenschutzerklärung** (gizlilik metni): avukattan veya generator'dan (ör. eRecht24) al, `datenschutz.html` / `en/privacy.html` içindeki yer tutucuyu değiştir. Kapsaması gerekenler: GitHub Pages, Web3Forms, Google Maps (iki tıklama ile).
 - [ ] Elfsight cookie/LocalStorage kullanıyor mu kontrol et. Kullanıyorsa cookie banner veya iki tıklamalı yükleme gerekir.
 
 Teknik:
-- [ ] `FORMSPREE_ID` (`assets/js/main.js`).
+- [ ] `WEB3FORMS_KEY` (`assets/js/main.js`).
 - [ ] Elfsight embed kodu (iki dil sayfası).
 - [ ] Gerçek iç mekân fotoğrafı: `assets/img/about.jpg`.
 - [ ] Yol tarifi ("Weg"): şu an "Mit dem Aufzug in die 6. Etage …" yer tutucusu. Her iki `index.html` içinde `TODO: Wegbeschreibung` yorumu.
