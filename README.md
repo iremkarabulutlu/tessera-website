@@ -30,12 +30,11 @@ CNAME, .nojekyll, robots.txt, sitemap.xml
    - Güncel değerleri GitHub dokümanından kontrol et ("Managing a custom domain for your GitHub Pages site").
 6. Yerelde test: klasörde `python3 -m http.server 8000` → http://localhost:8000
 
-## 2. Rezervasyon formu (Web3Forms)
+## 2. Rezervasyon formu (Google Apps Script)
 
-1. web3forms.com'a git, "Create Access Key" alanına `reservation@tesseraberlin.com` yaz.
-2. Key bu adrese e-postayla gelir (hesap gerekmez, ücretsiz: ayda 250 gönderim).
-3. `assets/js/main.js` içinde `const WEB3FORMS_KEY = "";` satırına key'i yaz, push et.
-4. Key boşken form, ziyaretçinin e-posta uygulamasını hazır doldurulmuş rezervasyon mailiyle açar.
+- Form, reservation@tesseraberlin.com hesabındaki "Téssera Website Reservierungsformular" adlı Apps Script'e gönderir (script.google.com, o hesapla giriş).
+- Script her talebi reservation@ adresine mail olarak yollar; "Yanıtla" doğrudan misafire gider.
+- Script'te değişiklik yapılırsa: Dağıt › Dağıtımları yönet › düzenle › "Yeni sürüm". URL değişirse `assets/js/main.js` içindeki `FORM_ENDPOINT` güncellenir.
 
 ## 3. Elfsight (Instagram akışı)
 
@@ -76,11 +75,10 @@ Masaüstünde sayfa yüksekliği sabit; bir sayfaya çok satır eklenirse taşab
 
 Hukuki:
 - [ ] **Impressum**: Amtsgericht (sicil mahkemesi), HRB numarası, USt-IdNr. (KDV numarası). `impressum.html` ve `en/imprint.html` içinde `[TODO]` olarak işaretli.
-- [ ] **Datenschutzerklärung** (gizlilik metni): avukattan veya generator'dan (ör. eRecht24) al, `datenschutz.html` / `en/privacy.html` içindeki yer tutucuyu değiştir. Kapsaması gerekenler: GitHub Pages, Web3Forms, Google Maps (iki tıklama ile).
+- [ ] **Datenschutzerklärung** (gizlilik metni): avukattan veya generator'dan (ör. eRecht24) al, `datenschutz.html` / `en/privacy.html` içindeki yer tutucuyu değiştir. Kapsaması gerekenler: GitHub Pages, Google Apps Script (form), Google Maps (iki tıklama ile).
 - [ ] Elfsight cookie/LocalStorage kullanıyor mu kontrol et. Kullanıyorsa cookie banner veya iki tıklamalı yükleme gerekir.
 
 Teknik:
-- [ ] `WEB3FORMS_KEY` (`assets/js/main.js`).
 - [ ] Elfsight embed kodu (iki dil sayfası).
 - [ ] Gerçek iç mekân fotoğrafı: `assets/img/about.jpg`.
 - [ ] Yol tarifi ("Weg"): şu an "Mit dem Aufzug in die 6. Etage …" yer tutucusu. Her iki `index.html` içinde `TODO: Wegbeschreibung` yorumu.

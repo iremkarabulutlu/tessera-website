@@ -3,14 +3,11 @@
    ========================================================================== */
 
 /* ------------------------------------------------------------------------
-   >>> HIER EINTRAGEN / FILL IN HERE <<<
-   Web3Forms-Access-Key für reservation@tesseraberlin.com
-   (kostenlos auf https://web3forms.com erstellen, der Key kommt per E-Mail).
-   Solange der Key leer ist, öffnet das Formular das E-Mail-Programm des Gastes
-   mit einer fertig ausgefüllten Reservierungs-E-Mail an reservation@tesseraberlin.com.
+   Reservierungsformular -> Google Apps Script im Konto reservation@tesseraberlin.com
+   (Projekt "Téssera Website Reservierungsformular"). Das Script schickt jede Anfrage
+   als E-Mail an reservation@tesseraberlin.com. Bei neuer Bereitstellung URL hier ersetzen.
    ------------------------------------------------------------------------ */
-const WEB3FORMS_KEY = "";
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwyJyPlXlUS_I4-UvijKOKfE1Cj9mSmc8d2C1swYOyX9EqdlT2rG_H39l3GWUQ_JLGn_g/exec";
 const RESERVATION_EMAIL = "reservation@tesseraberlin.com";
 const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berlin&output=embed";
 
@@ -367,29 +364,15 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       // Honeypot: Bots füllen das versteckte Feld aus -> still "Erfolg" zeigen
       if (form.elements["_gotcha"] && form.elements["_gotcha"].value) { showSuccess(); return; }
 
-      if (!WEB3FORMS_KEY) {
-        // Noch kein Formular-Dienst: E-Mail-Programm mit fertiger Anfrage öffnen
-        window.location.href = mailtoLink();
-        showError(I18N.mailOpened);
-        return;
-      }
-
       const fd = new FormData(form);
-      fd.delete("_gotcha");
-      fd.append("access_key", WEB3FORMS_KEY);
-      fd.append("subject", I18N.mailSubject + ": " + (fd.get("datum") || "") + " " + (fd.get("uhrzeit") || "") + ", " + (fd.get("personen") || "") + " P.");
-      fd.append("from_name", "Téssera Website");
-      fd.append("replyto", fd.get("email") || "");
-      fd.append("sprache", LANG.toUpperCase());
+      const params = new URLSearchParams();
+      ["name", "email", "datum", "uhrzeit", "personen", "telefon", "nachricht"].forEach((k) => params.append(k, fd.get(k) || ""));
+      params.append("sprache", LANG.toUpperCase());
 
       submitBtn.disabled = true;
       submitBtn.textContent = I18N.sending;
       try {
-        const res = await fetch(WEB3FORMS_ENDPOINT, {
-          method: "POST",
-          body: fd,
-          headers: { Accept: "application/json" },
-        });
+        const res = await fetch(FORM_ENDPOINT, { method: "POST", body: params });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === false) throw new Error("HTTP " + res.status);
         showSuccess();
