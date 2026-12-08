@@ -207,7 +207,7 @@ p { margin: 0; }
   transition: background-size .25s var(--ease);
 }
 .main-nav a:hover { background-size: 100% 1px; }
-.header-right { justify-self: end; display: flex; align-items: center; gap: 16px; }
+.header-right { grid-column: -2; justify-self: end; display: flex; align-items: center; gap: 16px; }
 .lang-switch { display: flex; align-items: center; gap: 6px; font-size: var(--fs-overline); font-weight: 600; letter-spacing: 1px; }
 .lang-switch span { opacity: .5; }
 .lang-switch a { text-decoration: none; opacity: .7; padding: 6px 2px; }
