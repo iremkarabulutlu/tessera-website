@@ -241,6 +241,22 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
     });
   });
 
+  /* ---------------- Info-Pop-ups (Anfahrt & Kontakt) ---------------- */
+  $$("[data-open-dialog]").forEach((btn) => {
+    const dlg = document.getElementById(btn.dataset.openDialog);
+    if (!dlg) return;
+    btn.addEventListener("click", () => {
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      document.body.classList.add("modal-open");
+    });
+  });
+  $$("[data-dialog]").forEach((dlg) => {
+    const close = () => { if (typeof dlg.close === "function" && dlg.open) dlg.close(); else dlg.removeAttribute("open"); };
+    $$("[data-dialog-close]", dlg).forEach((b) => b.addEventListener("click", close));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener("close", () => document.body.classList.remove("modal-open"));
+  });
+
   /* ---------------- Reservation modal ---------------- */
   const dialog = $("[data-modal]");
   if (dialog) initModal(dialog);
