@@ -3,11 +3,13 @@
    ========================================================================== */
 
 /* ------------------------------------------------------------------------
-   Reservierungsformular -> Google Apps Script im Konto reservation@tesseraberlin.com
-   (Projekt "Téssera Website Reservierungsformular"). Das Script schickt jede Anfrage
-   als E-Mail an reservation@tesseraberlin.com. Bei neuer Bereitstellung URL hier ersetzen.
+   Reservierungsformular -> Web3Forms (Free-Plan, 250 Anfragen/Monat).
+   Jede Anfrage kommt als E-Mail an reservation@tesseraberlin.com,
+   Absendername = Name des Gastes, "Antworten" geht direkt an den Gast.
+   Access Key ist öffentlich (gehört so), er erlaubt nur das Senden an unsere Adresse.
    ------------------------------------------------------------------------ */
-const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwyJyPlXlUS_I4-UvijKOKfE1Cj9mSmc8d2C1swYOyX9EqdlT2rG_H39l3GWUQ_JLGn_g/exec";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = "ccf981c0-239b-42e1-b3aa-0e12064232e9";
 const RESERVATION_EMAIL = "reservation@tesseraberlin.com";
 const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berlin&output=embed";
 
@@ -381,14 +383,32 @@ const MAP_EMBED_URL = "https://www.google.com/maps?q=Tessera+Taverna+KaDeWe+Berl
       if (form.elements["_gotcha"] && form.elements["_gotcha"].value) { showSuccess(); return; }
 
       const fd = new FormData(form);
-      const params = new URLSearchParams();
-      ["name", "email", "datum", "uhrzeit", "personen", "telefon", "nachricht"].forEach((k) => params.append(k, fd.get(k) || ""));
-      params.append("sprache", LANG.toUpperCase());
+      const v = (k) => String(fd.get(k) || "").trim();
+      const m = v("datum").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const datumDe = m ? m[3] + "." + m[2] + "." + m[1] : v("datum");
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        from_name: v("name"),
+        replyto: v("email"),
+        subject: v("name") + " · " + datumDe + ", " + v("uhrzeit") + " Uhr · " + v("personen") + " Pers.",
+        "Name": v("name"),
+        "E-Mail": v("email"),
+        "Telefon": v("telefon") || "–",
+        "Datum": datumDe,
+        "Uhrzeit": v("uhrzeit"),
+        "Personen": v("personen"),
+        "Sprache": LANG.toUpperCase(),
+        "Nachricht": v("nachricht") || "–"
+      };
 
       submitBtn.disabled = true;
       submitBtn.textContent = I18N.sending;
       try {
-        const res = await fetch(FORM_ENDPOINT, { method: "POST", body: params });
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === false) throw new Error("HTTP " + res.status);
         showSuccess();
